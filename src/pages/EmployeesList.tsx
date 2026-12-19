@@ -3,9 +3,9 @@ import { employees } from '../db/employees';
 export const EmployeesList = () => {
     return (
         <div>
-            <h2>Lista de Empleados</h2>
+            <h2 className='font-semibold'>Lista de Empleados</h2>
             <button>Nuevo empleado</button>
-            <table>
+            <table className='table-auto'>
                 <thead>
                     <th>Nombre</th>
                     <th>Apellido</th>
