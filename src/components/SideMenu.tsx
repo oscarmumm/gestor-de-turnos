@@ -1,3 +1,9 @@
+import { Link } from 'react-router';
+
 export const SideMenu = () => {
-    return <div></div>;
+    return (
+        <nav className='bg-indigo-300'>
+            <Link to="employees-list">Lista de empleados</Link>
+        </nav>
+    );
 };
