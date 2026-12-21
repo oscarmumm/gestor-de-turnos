@@ -3,9 +3,10 @@
 .modal-bg {
     height: 100vh;
     width: 100vw;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.5);
     position: fixed;
     top: 0;
+    left: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
