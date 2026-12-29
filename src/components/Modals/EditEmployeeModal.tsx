@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { MdClose } from 'react-icons/md';
-import type { Employee } from '../types';
+import type { Employee } from '../../types';
+import { motion } from 'motion/react';
+import { modalBgVariants, modalWindowVariants } from '../../animations';
+import { ConfirmationModal } from './ConfirmationModal';
 
 type EditEmployeeModalProps = {
     closeEditEmployeeModal: () => void;
     employee?: Employee;
     editEmployeeData: (employee: Employee) => void;
+    deleteEmployee: (id: string) => void;
 };
 
 const emptyEmployeeData = {
@@ -18,7 +22,8 @@ const emptyEmployeeData = {
 export const EditEmployeeModal = ({
     closeEditEmployeeModal,
     employee,
-    editEmployeeData
+    editEmployeeData,
+    deleteEmployee
 }: EditEmployeeModalProps) => {
     const clickOnCloseBtn = () => {
         closeEditEmployeeModal();
@@ -28,16 +33,30 @@ export const EditEmployeeModal = ({
         employee ?? emptyEmployeeData,
     );
 
+    const [confirmationModalActive, setConfirmationModalActive] =
+        useState<boolean>(false);
+
     const saveEmployeeData = (
         e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
     ) => {
         e.preventDefault();
-        editEmployeeData(editedEmployee)
+        editEmployeeData(editedEmployee);
     };
 
     return (
-        <div className="modal-bg">
-            <div className=" bg-slate-200 p-3 rounded-xl shadow-xl">
+        <motion.div
+            className="modal-bg"
+            variants={modalBgVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            transition={{ type: 'tween' }}>
+            <motion.div
+                className=" bg-slate-200 p-3 rounded-xl shadow-xl"
+                variants={modalWindowVariants}
+                initial="hidden"
+                animate="visible"
+                exit="hidden">
                 <div className="flex justify-between items-center min-w-lg text-xl mb-5">
                     <h3>Editar datos del empleado:</h3>
                     <button
@@ -86,6 +105,9 @@ export const EditEmployeeModal = ({
                             });
                         }}
                     />
+                    <button className="cursor-pointer p-3 w-36 rounded-xl shadow-xl bg-red-500 text-white">
+                        Borrar empleado
+                    </button>
                     <div className="mt-12 flex items-center justify-end gap-3 text-white">
                         <button
                             className="cursor-pointer p-3 w-32 rounded-xl shadow-xl bg-indigo-500"
@@ -99,7 +121,14 @@ export const EditEmployeeModal = ({
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
+            </motion.div>
+            {confirmationModalActive && (
+                <ConfirmationModal
+                    message="¿Esta seguro que desea eliminar el registro del empleado?"
+                    confirmAction={() => deleteEmployee(editedEmployee.id)}
+                    cancelAction={() => setConfirmationModalActive(false)}
+                />
+            )}
+        </motion.div>
     );
 };

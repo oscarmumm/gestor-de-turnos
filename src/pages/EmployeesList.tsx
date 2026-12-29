@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { employees } from '../db/employees';
-import { NewEmployeeModal } from '../components/NewEmployeeModal';
+import { NewEmployeeModal } from '../components/Modals/NewEmployeeModal';
 import type { Employee } from '../types';
-import { EditEmployeeModal } from '../components/EditEmployeeModal';
+import { EditEmployeeModal } from '../components/Modals/EditEmployeeModal';
+import { AnimatePresence } from 'motion/react';
 
 export const EmployeesList = () => {
     const [employeesList, setEmployeesList] = useState<Employee[]>(employees);
@@ -80,23 +81,26 @@ export const EmployeesList = () => {
                     ))}
                 </tbody>
             </table>
-            {newEmployeeModalActive && (
-                <NewEmployeeModal
-                    closeNewEmployeeModal={() =>
-                        setNewEmployeeModalActive(false)
-                    }
-                    addNewEmployee={addNewEmployee}
-                />
-            )}
-            {editEmployeeMOdalActive && (
-                <EditEmployeeModal
-                    closeEditEmployeeModal={() =>
-                        setEditEmployeeModalActive(false)
-                    }
-                    employee={selectedEmployee}
-                    editEmployeeData={editEmployeeData}
-                />
-            )}
+            <AnimatePresence>
+                {newEmployeeModalActive && (
+                    <NewEmployeeModal
+                        closeNewEmployeeModal={() =>
+                            setNewEmployeeModalActive(false)
+                        }
+                        addNewEmployee={addNewEmployee}
+                    />
+                )}
+                {editEmployeeMOdalActive && (
+                    <EditEmployeeModal
+                        closeEditEmployeeModal={() =>
+                            setEditEmployeeModalActive(false)
+                        }
+                        employee={selectedEmployee}
+                        editEmployeeData={editEmployeeData}
+                        deleteEmployee={deleteEmployee}
+                    />
+                )}
+            </AnimatePresence>
         </div>
     );
 };

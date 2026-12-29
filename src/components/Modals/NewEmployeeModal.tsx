@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { MdClose } from 'react-icons/md';
-import type { Employee } from '../types';
+import type { Employee } from '../../types';
+import { motion } from 'motion/react';
+import { modalBgVariants, modalWindowVariants } from '../../animations';
 
 type NewModalEmployeeProps = {
     closeNewEmployeeModal: () => void;
@@ -15,7 +17,8 @@ const emptyEmployeeData = {
 };
 
 export const NewEmployeeModal = ({
-    closeNewEmployeeModal, addNewEmployee
+    closeNewEmployeeModal,
+    addNewEmployee,
 }: NewModalEmployeeProps) => {
     const clickOnCloseBtn = () => {
         closeNewEmployeeModal();
@@ -24,14 +27,27 @@ export const NewEmployeeModal = ({
     const [newEmployeeData, setNewEmployeeData] =
         useState<Employee>(emptyEmployeeData);
 
-    const saveEmployeeData = ( e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    const saveEmployeeData = (
+        e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
+    ) => {
         e.preventDefault();
-        addNewEmployee(newEmployeeData)
+        addNewEmployee(newEmployeeData);
     };
 
     return (
-        <div className="modal-bg">
-            <div className=" bg-slate-200 p-3 rounded-xl shadow-xl">
+        <motion.div
+            className="modal-bg"
+            variants={modalBgVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            transition={{ type: 'tween' }}>
+            <motion.div
+                className=" bg-slate-200 p-3 rounded-xl shadow-xl"
+                variants={modalWindowVariants}
+                initial="hidden"
+                animate="visible"
+                exit="hidden">
                 <div className="flex justify-between items-center min-w-lg text-xl mb-5">
                     <h3>Agregar nuevo empleado:</h3>
                     <button
@@ -93,7 +109,7 @@ export const NewEmployeeModal = ({
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
+            </motion.div>
+        </motion.div>
     );
 };
