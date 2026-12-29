@@ -5,6 +5,8 @@ import type { Employee } from '../types';
 import { EditEmployeeModal } from '../components/EditEmployeeModal';
 
 export const EmployeesList = () => {
+    const [employeesList, setEmployeesList] = useState<Employee[]>(employees);
+
     const [newEmployeeModalActive, setNewEmployeeModalActive] =
         useState<boolean>(false);
     const [editEmployeeMOdalActive, setEditEmployeeModalActive] =
@@ -14,6 +16,33 @@ export const EmployeesList = () => {
     const clickOnEmployee = (employee: Employee) => {
         setEditEmployeeModalActive(true);
         setSelectedEmployee(employee);
+    };
+
+    const addNewEmployee = (employee: Employee) => {
+        const newEmployee: Employee = {
+            ...employee,
+            id: Date.now().toString(),
+        };
+        setEmployeesList((currentEmployees) => [
+            ...currentEmployees,
+            newEmployee,
+        ]);
+        setNewEmployeeModalActive(false);
+    };
+
+    const editEmployeeData = (updatedEmployee: Employee) => {
+        setEmployeesList((currentEmployees) =>
+            currentEmployees.map((employee) =>
+                employee.id === updatedEmployee.id ? updatedEmployee : employee,
+            ),
+        );
+        setEditEmployeeModalActive(false);
+    };
+
+    const deleteEmployee = (id: string) => {
+        setEmployeesList((currentEmployees) =>
+            currentEmployees.filter((employee) => employee.id !== id),
+        );
     };
 
     return (
@@ -33,10 +62,10 @@ export const EmployeesList = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {employees.map((employee) => (
+                    {employeesList.map((employee) => (
                         <tr
                             key={employee.id}
-                            className="hover:bg-slate-200 cursor-pointer"
+                            className="hover:bg-slate-300 cursor-pointer"
                             onClick={() => clickOnEmployee(employee)}>
                             <td className="p-3 border-t border-slate-400">
                                 {employee.name}
@@ -56,6 +85,7 @@ export const EmployeesList = () => {
                     closeNewEmployeeModal={() =>
                         setNewEmployeeModalActive(false)
                     }
+                    addNewEmployee={addNewEmployee}
                 />
             )}
             {editEmployeeMOdalActive && (
@@ -64,6 +94,7 @@ export const EmployeesList = () => {
                         setEditEmployeeModalActive(false)
                     }
                     employee={selectedEmployee}
+                    editEmployeeData={editEmployeeData}
                 />
             )}
         </div>
