@@ -1,32 +1,15 @@
-# React + TypeScript + Vite
+# Gestor de Horarios
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+El objetivo de esta aplicación es proporcionar una plataforma que sirva para gestionar los horarios de empleados de un comercio u organización.
 
-Currently, two official plugins are available:
+## Requerimientos:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Lista de empleados editable, en la se puedan gestionar tanto sus datos personales como su disponibilidad horaria y áreas de desempeño.
+- Página donde se pueda generar horarios de manera semanal y/o mensual.
+- Reglas para evitar infringir normas legales y poder además amoldar los horarios según los requierimientos de la organización.
+- Los horarios ya confeccionados deben poder visualizarse en una página, permitiendo su edición, exportación e impresión.
+- Debe poseer un dashboard que permita visualizar un resumen con información relevante.
 
-## React Compiler
+## Funcionamiento de la versión demo:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Esta primera versión demo utilizará el local storage del navegador para almacenar la información.

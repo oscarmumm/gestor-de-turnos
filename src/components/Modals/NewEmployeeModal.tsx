@@ -92,7 +92,7 @@ export const NewEmployeeModal = ({
                         onChange={(e) =>
                             setNewEmployeeData({
                                 ...newEmployeeData,
-                                [e.target.name]: e.target.value,
+                                [e.target.name]: e.target.valueAsNumber,
                             })
                         }
                     />

@@ -44,6 +44,7 @@ export const EmployeesList = () => {
         setEmployeesList((currentEmployees) =>
             currentEmployees.filter((employee) => employee.id !== id),
         );
+        setEditEmployeeModalActive(false);
     };
 
     return (
